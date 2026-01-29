@@ -1,0 +1,84 @@
+<!DOCTYPE html> <!-- هذا السطر يُخبر المتصفح أن نوع الملف هو HTML5 -->
+
+<html lang="ar" dir="rtl"> <!-- يُحدد أن اللغة هي العربية واتجاه الكتابة من اليمين لليسار -->
+
+<head>
+  <meta charset="UTF-8"> <!-- تحديد ترميز الصفحة لدعم الحروف العربية -->
+  <link rel="stylesheet" href="خصائص الصفحة الرئيسية.css"> <!-- ربط ملف CSS الخاص بتنسيق الصفحة -->
+  <title>طريقك الى اللياقة البدنية </title> <!-- عنوان الصفحة الذي يظهر في التبويب -->
+</head>
+
+<body>
+
+  <!-- شريط الأخبار المتحرك في الأعلى -->
+  <div class="top-bar">
+    <div class="marquee-text">
+      آخر الأخبار: تحدي الـ30 يوم للياقة يبدأ الأسبوع القادم – اشترك الآن!
+    </div>
+  </div>
+
+  <!-- سكربت لقراءة النص العربي الموجود في عناوين h1 -->
+  <script>
+    function readArabicText() {
+      const elements = document.querySelectorAll('h1'); // تحديد كل عناصر h1
+      let arabicText = '';
+      elements.forEach(el => {
+        if (el.innerText.trim() !== '') {
+          arabicText += el.innerText + '. '; // جمع النصوص
+        }
+      });
+      const speech = new SpeechSynthesisUtterance(arabicText); // تحويل النص إلى كلام
+      speech.lang = 'ar-sa'; // تحديد اللغة للنطق (عربية - السعودية)
+      window.speechSynthesis.speak(speech); // تشغيل الصوت
+    }
+  </script>
+
+  <!-- خلفية فيديو تغطي كامل الصفحة -->
+  <div class="background_video">
+    <video autoplay muted loop> <!-- تشغيل تلقائي للفيديو بدون صوت وبشكل متكرر -->
+      <source src="الفيديوهات/فيديو.mp4" type="video/mp4"> <!-- مصدر الفيديو -->
+      المتصفح لا يدعم عرض الفيديو. <!-- رسالة تظهر في حال عدم دعم الفيديو -->
+    </video>
+  </div>
+
+  <!-- العنوان الرئيسي في منتصف الشاشة -->
+  <h1>مرحبًا بكَ في مَوقع طريقُكَ إلى اللياقَة البَدَنيّة</h1>
+
+  <!-- روابط التنقل في أعلى الصفحة -->
+  <div class="links">
+    <a href="التغذية.html" target="_blank">التغذية الصحية </a> <!-- رابط لصفحة التغذية -->
+    <a href="الرياضات.html" target="_blank">التمارين الرياضية</a> <!-- رابط لصفحة التمارين -->
+    <a href="صفحة الاهداف.html" target="_blank">اسرار النجاح الرياضي</a> <!-- رابط للأهداف -->
+    <a href="الأسئلة.html" target="_blank">أسألة عنكَ</a> <!-- رابط لأسئلة المستخدم -->
+    <a href="تسجيل الدخول.html" target="_blank">تسجيل الدخول </a> <!-- رابط تسجيل دخول -->
+    <a href="تواصل معنا.html" target="_blank">تواصل معنا </a> <!-- رابط التواصل -->
+
+    <!-- أزرار تعرض معلومات -->
+    <button onclick="identification()" style="position: absolute; right: 640px;">من هو فادي؟</button>
+    <button onclick="identification2()" style="position: absolute; right: 755px;">ما الغرض من المدونة؟</button>
+    <button onclick="readArabicText()" style="position: absolute; right: 920px;"> اضغط لقراءة النص العربي </button>
+  </div>
+
+  <!-- سكربت يعرض تعريف فادي عند الضغط -->
+  <script>
+    function identification() {
+      alert("فادي هو مدوِّن للياقة البدنية ومؤثر على وسائل التواصل الاجتماعي، ويستخدم وسائل التواصل الاجتماعي لتوثيق رحلته في اللياقة البدنية، مع إعطاء نصائح حول التمارين الرياضية والتغذية الصحية");}
+    
+  </script>
+
+  <!-- سكربت يعرض الغرض من المدونة -->
+  <script>
+    function identification2() {
+      alert("المدونة هي وسيلة لنشر المعلومات والأفكار ومشاركة الخبرات مع الجمهور بشكل منتظم وتُستخدم للتواصل، ,التثقيف، أو الترفيه حسب هدف الكاتب. بشكل خاص فمدونة فادي  تهدف إلى توعية الناس بأهمية اللياقة البدنية وتقديم نصائح وتمارين مفيدة وومساعدة القرّاء على تحقيق أهدافهم الصحية من خلال محتوى موثوق ومشجع.");}
+    
+  </script>
+
+  <!-- أزرار تكبير وتصغير الصفحة -->
+  <div class="input">
+    <input type="button" value="+" onclick="body.style.zoom='200%'" style="position: absolute; top: 500px;" />
+    <input type="button" value="=" onclick="body.style.zoom='100%'" style="position: absolute; top: 550px;" />
+    <input type="button" value="-" onclick="body.style.zoom='50%'" style="position: absolute; top: 600px;" />
+  </div>
+
+</body>
+</html>
